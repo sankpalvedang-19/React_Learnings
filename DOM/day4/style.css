@@ -1,0 +1,98 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+form{
+    height: 30%;
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    border-radius: 5px;
+    border: 2px solidw white;
+    padding: 30px;
+    gap: 10px;
+}
+
+input{
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 1px solid whitesmoke;
+}
+
+button{
+    padding: 10px 20px;
+    background-color: rgb(29, 170, 226);
+    border-radius: 10px;
+    border: none;
+    color: white;
+}
+
+.users{
+    display: flex;
+    height: 100%;
+    margin-top: 40px;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.user_card{
+    padding: 10px;
+    width: 25%;
+    height: fit-content;
+    border: 2px solid white;
+    border-radius: 10px;
+    
+}
+
+.img_box{
+    height: 70%;
+    margin-bottom: 20px;
+}
+.img_box img{
+    border-radius: 15px;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+.text{
+    color: white;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+h3{
+    margin-bottom: 10px;
+}
+
+.actions{
+    display: flex;
+    justify-content: space-between;
+}
+#edit{
+    background-color: darkolivegreen;
+}
+#del{
+    background-color: rgb(95, 2, 45);
+}

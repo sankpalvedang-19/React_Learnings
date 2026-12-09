@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+.background{
+    background-color: darkgoldenrod;
+    color: whitesmoke;
+}
