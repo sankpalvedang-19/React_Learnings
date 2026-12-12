@@ -1,7 +1,8 @@
 import React, {useState} from "react";
 import { useForm } from "react-hook-form";
+import {nanoid} from 'nanoid'
 
-const Form = ({ setToggle, setUsers, users }) => {
+const Form = ({updatedData, setToggle, setUsers, users }) => {
 
 
 
@@ -11,18 +12,31 @@ const Form = ({ setToggle, setUsers, users }) => {
     reset,
     formState: { errors },
   } = useForm({
-    mode: "onChange"
+    mode: "onChange", 
+    defaultValues: updatedData
   });
 
 
-  let formSubmit  = async (data)=>{
-    let arr = [...users, data];
+  let formSubmit  =  (data)=>{
+    if(updatedData){
+     
+      setUsers((prev)=>{
+        return prev.map((val)=>{
+          return val.id === updatedData.id ? {...data} : val;
+        })
+      })
+
+      localStorage.setItem
+      
+
+    }else{
+      let arr = [...users, {...data, id:nanoid()}];
     setUsers(arr)
     localStorage.setItem("users", JSON.stringify(arr))
+    }
     reset()
   }
-  console.log("errors: ", errors)
-
+console.log('in form, userdata is :',users)
   return (
     <div className="flex flex-col items-center   gap-6">
       <h1 className="text-2xl font-semibold">Create User</h1>

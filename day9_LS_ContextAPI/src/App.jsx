@@ -5,16 +5,23 @@ import Form from "./components/Form";
 
 const App = () => {
 
-  let obj = {
-    name:"Vedang Sushant Sankpal",
-    age:23,
-    post:"Jr. FullStack Dev"
+  const [toggle, setToggle] = useState(false);
+  const [users, setUsers] = useState(JSON.parse(localStorage.getItem("users")) || []);
+
+  const [updatedData, setUpdatedData] = useState(null)
+
+  console.log(users)
+  
+  const delteUser = (id) => {
+    
+    let filterUser = users.filter((val)=>{
+      return val.id !== id;
+    })
+    localStorage.setItem("users",JSON.stringify(filterUser))
+    setUsers(filterUser)
   }
 
-  localStorage.setItem("user", JSON.stringify(obj));
 
-  const [toggle, setToggle] = useState(false);
-  const [users, setUsers] = useState([]);
   return (
     <div className="p-3 h-screen flex flex-col gap-4">
       <Navbar setToggle={setToggle}/>
@@ -24,13 +31,22 @@ const App = () => {
           {/* <Usercard /> */}
           {
             users.map((elem)=>{
-              return <Usercard user = {elem} />
+              return <Usercard 
+              setUpdatedData = {setUpdatedData}
+              setToggle = {setToggle}
+              key={elem.id} 
+              delteUser = {delteUser} 
+              user = {elem} />
             })
           }
         </div>
       ) : (
         <div className="flex justify-center items-center h-[70%] ">
-          <Form users = {users} setUsers={setUsers} setToggle = {setToggle} />
+          <Form 
+          updatedData = {updatedData}
+          users = {users} 
+          setUsers={setUsers} 
+          setToggle = {setToggle} />
         </div>
       )}
     </div>

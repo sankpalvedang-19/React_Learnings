@@ -4,7 +4,7 @@ const Navbar = ({setToggle}) => {
   return (
     <div className='rounded p-4 flex justify-between bg-gray-700 text-white items-center'>
         <div className='w-17'>
-            <img className='rounded-full' src= "./public/Closiq_Logo.jpg" alt="" />
+            <img className='rounded-full' src= "/Closiq_Logo.jpg" alt="" />
         </div>
         <div className='flex gap-8 font-semibold text-xl'>
             <p>Home</p>
