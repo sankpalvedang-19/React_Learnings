@@ -24,9 +24,9 @@ const Form = ({updatedData, setToggle, setUsers, users }) => {
         return prev.map((val)=>{
           return val.id === updatedData.id ? {...data} : val;
         })
+        localStorage.setItem("users", JSON.stringify(data))
       })
 
-      localStorage.setItem
       
 
     }else{
